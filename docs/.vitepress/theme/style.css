@@ -1,11 +1,9 @@
-/* stylelint-disable selector-class-pattern */
-
 :root {
 	--vp-font-family-base: "InterVariable", "Noto Sans SC", system-ui, sans-serif;
 	--vp-font-family-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "Consolas", "monospace", var(--vp-font-family-base), monospace;
 	--vp-home-hero-name-color: transparent;
-	--vp-home-hero-name-background: linear-gradient(60deg, #2CA, #EC0);
-	--vp-home-hero-image-background-image: linear-gradient(30deg, #EC0 50%, #2CA 50%);
+	--vp-home-hero-name-background: linear-gradient(60deg, rgb(34 204 170), #EC0);
+	--vp-home-hero-image-background-image: linear-gradient(30deg, #EC0 50%, rgb(34 204 170) 50%);
 	--vp-home-hero-image-filter: blur(8em);
 	--vp-c-default-soft: #BBB3;
 	--vp-c-brand-1: #0A8;
@@ -21,7 +19,12 @@
 :root.dark {
 	--vp-c-bg-a: #1B1B1F77;
 	--vp-c-brand-1: #2B9;
-	--vp-c-brand-2: #3CA;
+	--vp-c-brand-2: rgb(51 204 170);
+}
+
+/* 恢复 VitePress 原有的基础字号，避免浏览器抬高较小的 em 字号。 */
+body {
+	font-size: 1rem;
 }
 
 ::selection {

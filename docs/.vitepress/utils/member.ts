@@ -16,7 +16,7 @@ export function getAvatar(member: Member) {
 	const { qq, github } = member
 
 	if (github)
-		return `https://wsrv.nl/?url=github.com/${github}.png%3fsize=92`
+		return `https://avatars-githubusercontent-webp.webp.se/${github}?s=92`
 	if (qq)
 		return `https://q1.qlogo.cn/g?b=qq&nk=${qq}&s=3`
 	return '/favicon.ico'

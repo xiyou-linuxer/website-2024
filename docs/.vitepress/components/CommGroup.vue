@@ -17,7 +17,7 @@ const commGroup = [
 
 <template>
 <span>
-	<Dropdown v-for="group in commGroup.slice(0, limit)" :key="group.id" class="comm-group vp-doc" placement="right">
+	<Dropdown v-for="group in commGroup.slice(0, limit)" :key="group.id" class="comm-group">
 		<img :src="getGroupAvatar(group.id)" alt="" class="group-avatar">
 		<div>
 			{{ group.name }}
@@ -52,6 +52,7 @@ const commGroup = [
 
 .group-avatar {
 	height: 1.5em;
+	margin: 0;
 	border-radius: 10em;
 }
 

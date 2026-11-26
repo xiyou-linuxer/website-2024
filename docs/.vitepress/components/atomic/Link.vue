@@ -85,6 +85,7 @@ a.link.card:hover {
 
 img.icon {
 	width: 1.4em;
+	margin: 0;
 }
 
 .iconify.icon {
