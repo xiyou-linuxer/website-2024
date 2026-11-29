@@ -1,6 +1,7 @@
 import type { DefaultTheme } from 'vitepress'
+import { Features } from 'lightningcss'
 import { defineConfig } from 'vitepress'
-import { parseByGlob } from './data/load'
+import { parseByGlob } from './data/load.ts'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -38,7 +39,10 @@ export default defineConfig({
 		lightModeSwitchTitle: '切换到浅色模式',
 		darkModeSwitchTitle: '切换到深色模式',
 		sidebarMenuLabel: '菜单',
-		outline: { level: [2, 3], label: '目录' },
+		outline: {
+			level: [2, 3],
+			label: '目录',
+		},
 		returnToTopLabel: '返回顶部',
 		editLink: {
 			pattern: 'https://github.com/xiyou-linuxer/website-2024/blame/main/docs/:path',
@@ -57,11 +61,41 @@ export default defineConfig({
 	},
 
 	head: [
-		['link', { rel: 'icon', href: '/favicon.ico' }],
-		['link', { rel: 'stylesheet', href: 'https://lib.baomitu.com/font-awesome/7.0.0/css/all.min.css', media: 'print', onload: 'media="all"' }],
-		['link', { rel: 'preconnect', href: 'https://fonts.gstatic.cn/', crossorigin: '' }],
-		['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.cn/css2?family=Google+Sans+Flex:wdth,wght@25..151,900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap', media: 'print', onload: 'this.media="all"' }],
-		['link', { rel: 'stylesheet', href: 'https://rsms.me/inter/inter.css', media: 'print', onload: 'this.media="all"' }],
+		[
+			'link',
+			{ rel: 'icon', href: '/favicon.ico' },
+		],
+		[
+			'link',
+			{
+				rel: 'stylesheet',
+				href: 'https://lib.baomitu.com/font-awesome/7.0.0/css/all.min.css',
+				media: 'print',
+				onload: 'media="all"',
+			},
+		],
+		[
+			'link',
+			{ rel: 'preconnect', href: 'https://fonts.gstatic.cn/', crossorigin: '' },
+		],
+		[
+			'link',
+			{
+				rel: 'stylesheet',
+				href: 'https://fonts.googleapis.cn/css2?family=Google+Sans+Flex:wdth,wght@25..151,900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap',
+				media: 'print',
+				onload: 'this.media="all"',
+			},
+		],
+		[
+			'link',
+			{
+				rel: 'stylesheet',
+				href: 'https://rsms.me/inter/inter.css',
+				media: 'print',
+				onload: 'this.media="all"',
+			},
+		],
 	],
 
 	markdown: {
@@ -75,6 +109,10 @@ export default defineConfig({
 	},
 
 	vite: {
+		css: {
+			transformer: 'lightningcss',
+			lightningcss: { include: Features.Nesting },
+		},
 		resolve: {
 			alias: {
 				'@': import.meta.dirname,

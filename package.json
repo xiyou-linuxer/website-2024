@@ -3,35 +3,32 @@
   "type": "module",
   "version": "3.4.2",
   "private": true,
+  "packageManager": "pnpm@12.14.0",
   "scripts": {
     "dev": "vitepress dev docs --host",
     "build": "vitepress build docs",
-    "preview": "vitepress preview docs"
+    "preview": "vitepress preview docs",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix"
   },
   "dependencies": {
-    "@iconify/vue": "^5.0.0",
-    "@vueuse/core": "^14.2.1",
-    "parse-domain": "^8.3.0",
-    "pinia": "^3.0.4",
-    "pinyin-match": "^1.2.10",
-    "qrcode": "^1.5.4",
-    "uqr": "^0.1.3",
-    "vitepress": "2.0.0-alpha.16",
-    "vue": "^3.5.33",
-    "vue-tippy": "^6.7.1"
+    "@iconify/vue": "catalog:",
+    "@vueuse/core": "catalog:",
+    "parse-domain": "catalog:",
+    "pinia": "catalog:",
+    "pinyin-match": "catalog:",
+    "qrcode": "catalog:",
+    "uqr": "catalog:",
+    "vitepress": "catalog:",
+    "vue": "catalog:",
+    "vue-tippy": "catalog:"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^8.2.0",
-    "@zinkawaii/stylelint-config": "^0.4.0",
-    "@zinkawaii/tsconfig": "^0.1.0",
-    "eslint": "^10.2.1",
-    "gray-matter": "^4.0.3",
-    "sass-embedded": "^1.99.0",
-    "stylelint": "^17.9.1"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
+    "@antfu/eslint-config": "catalog:",
+    "@zinkawaii/eslint-config-css": "catalog:",
+    "@zinkawaii/tsconfig": "catalog:",
+    "eslint": "catalog:",
+    "gray-matter": "catalog:",
+    "lightningcss": "catalog:"
   }
 }

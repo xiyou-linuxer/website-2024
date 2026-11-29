@@ -66,9 +66,7 @@ async function loadMore() {
 	articleList.value.push(...articles)
 }
 
-const loadTrigger = useTemplateRef<Element[]>('load-trigger')
-// `useIntersectionObserver` | `useTemplateRef` of array type cannot be passed as argument
-// @ts-expect-error https://github.com/vueuse/vueuse/issues/4712
+const loadTrigger = useTemplateRef<HTMLDivElement[]>('load-trigger')
 useIntersectionObserver(loadTrigger, ([{ isIntersecting }]) => {
 	if (isIntersecting)
 		loadMore()

@@ -16,7 +16,10 @@ export function parseByGlob(glob: string, options?: ParseByGlobOptions) {
 		filterEmptyDate,
 		dateDesc,
 		trimSiteName,
-	} = { ...parseByGlobDefaultOptions, ...options }
+	} = {
+		...parseByGlobDefaultOptions,
+		...options,
+	}
 
 	function parseFile(file: string) {
 		const { data: { title = '', date } } = matter.read(file)
@@ -32,7 +35,9 @@ export function parseByGlob(glob: string, options?: ParseByGlobOptions) {
 	const items = files.map(parseFile)
 		.filter(item => item.text || !filterEmptyTitle)
 		.filter(item => item.date || !filterEmptyDate)
-		.sort((a, b) => (+new Date(a.date) - +new Date(b.date)) * (dateDesc ? -1 : 1))
+		.sort((a, b) => (+new Date(a.date) - +new Date(b.date)) * (dateDesc
+			? -1
+			: 1))
 
 	return items
 }

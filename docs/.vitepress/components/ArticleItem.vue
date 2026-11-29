@@ -93,6 +93,7 @@ p.summary {
 	right: 0.8rem;
 	bottom: 0.5rem;
 	height: 3rem;
+	margin: 0;
 	border-radius: 3rem;
 	transition: opacity 0.2s;
 	z-index: -1;

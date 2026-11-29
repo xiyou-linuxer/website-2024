@@ -75,7 +75,10 @@ export const apiMap = {
 
 export const useArticleStore = defineStore('article', () => {
 	const preference = useLocalStorage('article-preference', { ...defaultPreference })
-	preference.value = { ...defaultPreference, ...preference.value }
+	preference.value = {
+		...defaultPreference,
+		...preference.value,
+	}
 
 	const getAuthor = (m: Member) => authorMap[preference.value.author].transform(m)
 	const getAvatar = (m: Member) => avatarMap[preference.value.avatar].transform(m)

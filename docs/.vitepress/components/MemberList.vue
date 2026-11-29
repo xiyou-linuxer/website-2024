@@ -96,7 +96,7 @@ const setHighlightGrade = useDebounceFn((grade: Grade) => {
 </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .tabs-container {
 	margin: 2rem 0;
 }
@@ -137,8 +137,7 @@ const setHighlightGrade = useDebounceFn((grade: Grade) => {
 	cursor: pointer;
 
 	&.highlight {
-		/* stylelint-disable-next-line declaration-no-important */
-		outline: 4px solid var(--vp-c-brand) !important;
+		outline: 4px solid var(--vp-c-brand);
 		outline-offset: 2px;
 	}
 
